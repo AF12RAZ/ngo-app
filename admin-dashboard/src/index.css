@@ -1,0 +1,1514 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   DESIGN TOKENS — FinPoint carbon dark + Resq.io electric blue
+   ========================================================================== */
+:root {
+  /* PAGE SURFACES — neutral smoky charcoal (no blue cast) */
+  --bg:          #0F1013;
+  --s1:          #17181B;
+  --s2:          #1D1E22;
+  --s3:          #25262C;
+
+  /* BORDERS */
+  --bd:          #25272E;
+  --bdh:         #2F313A;
+  --bdf:         #4F6EF7;
+
+  /* PRIMARY — Resq.io electric blue */
+  --pri:         #3D5CDB;
+  --prl:         #4F6EF7;
+  --prd:         #2A42B8;
+  --prs:         #0F1D48;
+  --prg:         rgba(79, 110, 247, 0.15);
+
+  /* SEMANTIC */
+  --suc:         #1A8C5E;  --sucb: #0A2E20;  --sucm: #12603F;
+  --wrn:         #C47A1A;  --wrnb: #2E1E08;  --wrnm: #8A5510;
+  --dng:         #E8341C;  --dngb: #2E0E08;  --dngm: #A02414;
+  --pnk:         #E8408A;  --pnkb: #2E0A1E;
+  --pur:         #9B6BF7;  --purb: #1E0F48;
+  --tel:         #1A8C8C;  --telb: #0A2E2E;
+
+  /* TEXT */
+  --t1:          #F0F5FF;
+  --t2:          #7B8DB0;
+  --t3:          #4A5A7A;
+  --ton:         #FFFFFF;
+
+  /* SPECIALS */
+  --w6:          rgba(255, 255, 255, 0.06);
+  --w8:          rgba(255, 255, 255, 0.08);
+  --w14:         rgba(255, 255, 255, 0.14);
+  --w20:         rgba(255, 255, 255, 0.20);
+
+  /* NGO IDENTITY */
+  --ihrpc:       #4F6EF7;
+  --ncr:         #1A8C5E;
+  --acb:         #C47A1A;
+  --acbi:        #9B6BF7;
+  --mnho:        #1A8C8C;
+  --fct:         #E8341C;
+
+  /* RADIUS */
+  --r1:          6px;
+  --r2:          8px;
+  --r3:          12px;
+  --r4:          16px;
+  --r5:          20px;
+  --r6:          24px;
+  --r7:          999px;
+
+  /* MOTION */
+  --ease:        cubic-bezier(0.16, 1, 0.3, 1);
+  --fast:        120ms;
+  --normal:      200ms;
+  --slow:        350ms;
+
+  /* Sidebar rail — collapsed icon strip, expands on hover */
+  --sidebar-rail-collapsed: 72px;
+  --sidebar-rail-expanded: 232px;
+}
+
+/* ==========================================================================
+   BASE
+   ========================================================================== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg);
+  color: var(--t1);
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; }
+
+/* ==========================================================================
+   TYPOGRAPHY
+   ========================================================================== */
+.text-display {
+  font-size: 48px;
+  font-weight: 800;
+  color: var(--t1);
+  line-height: 1;
+  letter-spacing: -1.5px;
+}
+.text-h1   { font-size: 22px; font-weight: 700; color: var(--t1); letter-spacing: -0.3px; }
+.text-h2   { font-size: 17px; font-weight: 600; color: var(--t1); }
+.text-h3   { font-size: 14px; font-weight: 600; color: var(--t1); }
+.text-body { font-size: 14px; font-weight: 400; color: var(--t2); line-height: 1.6; }
+.text-sm   { font-size: 13px; font-weight: 400; color: var(--t2); }
+.text-xs   { font-size: 12px; font-weight: 400; color: var(--t3); }
+
+.text-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--t2);
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+}
+.text-section {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--t3);
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+.text-accent  { color: var(--prl); }
+.text-success { color: var(--suc); }
+.text-warning { color: var(--wrn); }
+.text-danger  { color: var(--dng); }
+.text-mono {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* ==========================================================================
+   TOPBAR
+   ========================================================================== */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: 56px;
+  background: var(--bg);
+  border-bottom: 0.5px solid var(--bd);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+}
+
+/* Pill nav row */
+.nav-pill-group {
+  display: flex;
+  align-items: center;
+  background: var(--s2);
+  border: 0.5px solid var(--bd);
+  border-radius: var(--r7);
+  padding: 3px;
+  gap: 2px;
+}
+.nav-pill {
+  padding: 5px 16px;
+  border-radius: var(--r7);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--t3);
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  transition: all var(--fast) var(--ease);
+  white-space: nowrap;
+}
+.nav-pill:hover { color: var(--t2); }
+.nav-pill.active {
+  background: var(--pri);
+  color: var(--ton);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   SIDEBAR (collapsible rail — icons only, expands on hover)
+   ========================================================================== */
+.sidebar-rail {
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--sidebar-rail-collapsed);
+  max-width: 100vw;
+  overflow: hidden;
+  z-index: 150;
+  box-sizing: border-box;
+  background: var(--s1);
+  border-right: 0.5px solid var(--bd);
+  transition: width var(--normal) var(--ease);
+}
+.sidebar-rail:hover,
+.sidebar-rail:focus-within {
+  width: var(--sidebar-rail-expanded);
+}
+
+.sidebar-rail .sidebar {
+  width: var(--sidebar-rail-expanded);
+  min-height: 100vh;
+  height: 100%;
+  background: var(--s1);
+  border-right: none;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  position: relative;
+  flex-shrink: 0;
+}
+
+/* Collapsed state: hide labels, keep icons + small numbered notification dots */
+.sidebar-rail:not(:hover):not(:focus-within) .sidebar-logo > span:not(.sidebar-logo-mark) {
+  opacity: 0;
+  width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  margin: 0;
+  pointer-events: none;
+}
+.sidebar-rail:not(:hover):not(:focus-within) .nav-section-label {
+  /* Show centered, condensed group label like "MENU" */
+  text-align: center;
+  padding: 14px 4px 8px;
+  font-size: 9px;
+  letter-spacing: 1.2px;
+  color: var(--t3);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.sidebar-rail:not(:hover):not(:focus-within) .nav-item > span:not(.nav-badge):not(.rail-dot) {
+  opacity: 0;
+  width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  margin: 0;
+  pointer-events: none;
+}
+.sidebar-rail:not(:hover):not(:focus-within) .sidebar-user-meta {
+  opacity: 0;
+  width: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.sidebar-rail:not(:hover):not(:focus-within) .sidebar-logo {
+  /* The inner .sidebar is 232px wide but only 72px is visible.
+     Anchor logo mark to the LEFT of .sidebar so it sits inside the visible 72px. */
+  padding: 0 18px;
+  justify-content: flex-start;
+}
+.sidebar-rail:not(:hover):not(:focus-within) .sidebar-logo-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+.sidebar-rail:not(:hover):not(:focus-within) .nav-item {
+  justify-content: center;
+  padding: 0;
+  /* Anchored at left:16px so 40px icon button sits at 16-56px (inside 72px rail) */
+  margin: 4px 16px;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  position: relative;
+  flex-shrink: 0;
+}
+.sidebar-rail:not(:hover):not(:focus-within) .nav-item svg {
+  width: 18px;
+  height: 18px;
+}
+/* Active icon — accent-tinted pill on rail (auto-flips with the chosen accent) */
+.sidebar-rail:not(:hover):not(:focus-within) .nav-item.active {
+  background: var(--pri);
+}
+.sidebar-rail:not(:hover):not(:focus-within) .nav-item.active svg {
+  color: var(--ton);
+}
+/* Hide expanded badge in collapsed mode but show a tiny absolute counter dot */
+.sidebar-rail:not(:hover):not(:focus-within) .nav-badge {
+  opacity: 0;
+  width: 0;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.sidebar-rail:not(:hover):not(:focus-within) .rail-dot {
+  display: flex;
+}
+.sidebar-rail:not(:hover):not(:focus-within) .sidebar-user-card {
+  justify-content: flex-start;
+  padding: 6px 8px;
+  margin: 0;
+  width: 56px; /* avatar + a little padding, fits in 72px rail when offset by 8px */
+  margin-left: 8px;
+}
+/* Hide the inline sign-out button while the rail is collapsed — there's
+   no room. The user can hover the rail to expand and click it, or use the
+   topbar avatar dropdown. */
+.sidebar-rail:not(:hover):not(:focus-within) .sidebar-signout {
+  display: none;
+}
+
+/* Sign-out button inside the sidebar user card.
+   Subtle by default, turns red on hover/focus to telegraph "destructive". */
+.sidebar-signout {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--t3);
+  border: 0.5px solid transparent;
+  flex-shrink: 0;
+  transition:
+    background var(--fast) var(--ease),
+    color var(--fast) var(--ease),
+    border-color var(--fast) var(--ease);
+}
+.sidebar-signout:hover,
+.sidebar-signout:focus-visible {
+  background: var(--dngb);
+  color: var(--dng);
+  border-color: rgba(220, 80, 80, 0.25);
+  outline: none;
+}
+/* Section labels: constrain width so they don't visually overflow the visible rail */
+.sidebar-rail:not(:hover):not(:focus-within) .nav-section-label {
+  width: var(--sidebar-rail-collapsed);
+  box-sizing: border-box;
+}
+.sidebar-rail:not(:hover):not(:focus-within) .nav-section-label.rail-divider::after {
+  margin: 0 16px;
+}
+
+/* Floating numeric badge shown only when rail is collapsed.
+   Always red — notifications are a semantic urgency cue, not an accent surface. */
+.rail-dot {
+  display: none;
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--dng);
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: 700;
+  align-items: center;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+  border: 1.5px solid var(--s1);
+  line-height: 1;
+}
+
+/* Section divider line (visible only when collapsed, replaces label) */
+.sidebar-rail:not(:hover):not(:focus-within) .nav-section-label.rail-divider {
+  display: block;
+  position: relative;
+  padding: 12px 0 6px;
+}
+.sidebar-rail:not(:hover):not(:focus-within) .nav-section-label.rail-divider::after {
+  content: '';
+  display: block;
+  height: 0.5px;
+  background: var(--bd);
+  margin: 0 14px;
+}
+.sidebar-rail:not(:hover):not(:focus-within) .nav-section-label.rail-divider span {
+  display: none;
+}
+
+.sidebar-logo {
+  height: 56px;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  border-bottom: 0.5px solid var(--bd);
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--t1);
+  letter-spacing: 0.2px;
+  gap: 10px;
+}
+.sidebar-logo-mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--pri);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--ton);
+}
+.nav-section-label {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--t3);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 20px 20px 8px;
+}
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 16px;
+  margin: 1px 8px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--t3);
+  cursor: pointer;
+  text-decoration: none;
+  transition: all var(--fast) var(--ease);
+  position: relative;
+}
+.nav-item svg { width: 17px; height: 17px; flex-shrink: 0; }
+.nav-item:hover { background: var(--w8); color: var(--t2); }
+.nav-item.active {
+  background: var(--prs);
+  color: var(--prl);
+  font-weight: 600;
+}
+.nav-item.active svg { color: var(--prl); }
+.nav-badge {
+  margin-left: auto;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--prs);
+  color: var(--prl);
+}
+.nav-badge.red { background: var(--dngb); color: var(--dng); }
+
+/* ==========================================================================
+   CARDS
+   ========================================================================== */
+.card {
+  background: var(--s1);
+  border: 0.5px solid var(--bd);
+  border-radius: var(--r5);
+  padding: 20px;
+  transition: border-color var(--fast) var(--ease);
+}
+.card:hover { border-color: var(--bdh); }
+
+.card-sm {
+  background: var(--s2);
+  border: 0.5px solid var(--bd);
+  border-radius: var(--r4);
+  padding: 14px 16px;
+}
+
+/* Solid accent cards — Resq.io / FinPoint vibrant feature cards */
+.card-blue,
+.card-pink,
+.card-orange,
+.card-yellow,
+.card-teal,
+.card-purple {
+  border: none;
+  border-radius: var(--r5);
+  padding: 22px;
+  position: relative;
+  overflow: hidden;
+}
+.card-blue   { background: var(--pri); }
+.card-pink   { background: #E8408A; }
+.card-orange { background: #E85B1A; }
+.card-yellow { background: #F2C94C; }
+.card-teal   { background: var(--tel); }
+.card-purple { background: var(--pur); }
+
+.card-blue *,
+.card-pink *,
+.card-orange *,
+.card-teal *,
+.card-purple * { color: rgba(255, 255, 255, 0.92); }
+.card-yellow * { color: #1a1a1a; }
+
+.card-blue h1, .card-blue h2, .card-blue h3,
+.card-pink h1, .card-pink h2, .card-pink h3,
+.card-orange h1, .card-orange h2, .card-orange h3,
+.card-teal h1, .card-teal h2, .card-teal h3,
+.card-purple h1, .card-purple h2, .card-purple h3,
+.card-blue .text-h1, .card-blue .text-h2, .card-blue .text-h3,
+.card-pink .text-h1, .card-pink .text-h2, .card-pink .text-h3,
+.card-orange .text-h1, .card-orange .text-h2, .card-orange .text-h3,
+.card-teal .text-h1, .card-teal .text-h2, .card-teal .text-h3,
+.card-purple .text-h1, .card-purple .text-h2, .card-purple .text-h3 { color: #fff; }
+.card-yellow .text-h1, .card-yellow .text-h2, .card-yellow .text-h3 { color: #1a1a1a; }
+
+/* Inset white pill — used inside colored cards (FinPoint/Resq.io) */
+.inset-pill {
+  background: rgba(255, 255, 255, 0.97);
+  color: #0A0D16;
+  border-radius: var(--r3);
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 600;
+  gap: 12px;
+}
+
+/* Force readable text on inset pills regardless of parent colored card */
+.card-blue .inset-pill,
+.card-pink .inset-pill,
+.card-orange .inset-pill,
+.card-yellow .inset-pill,
+.card-teal .inset-pill,
+.card-purple .inset-pill,
+.card-blue .inset-pill *,
+.card-pink .inset-pill *,
+.card-orange .inset-pill *,
+.card-yellow .inset-pill *,
+.card-teal .inset-pill *,
+.card-purple .inset-pill * {
+  color: #0A0D16;
+}
+
+/* Count badge keeps dark bg / white text inside pill */
+.card-blue .inset-pill .pill-count,
+.card-pink .inset-pill .pill-count,
+.card-orange .inset-pill .pill-count,
+.card-yellow .inset-pill .pill-count,
+.card-teal .inset-pill .pill-count,
+.card-purple .inset-pill .pill-count,
+.inset-pill .pill-count {
+  background: #0A0D16;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+  min-width: 26px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+/* Allow inline icon colors on left of inset-pill to show through (override .card-* * white) */
+.inset-pill svg { color: inherit; }
+
+/* Percentage pill row — colored chips like Resq.io */
+.pct-pill {
+  height: 30px;
+  border-radius: var(--r7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.2px;
+  padding: 0 14px;
+}
+.pct-pink   { background: #E8408A; }
+.pct-white  { background: #fff; color: #0A0D16; }
+.pct-dark   { background: var(--s2); color: var(--t2); border: 0.5px solid var(--bd); }
+.pct-stripe {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--s3),
+    var(--s3) 5px,
+    var(--s2) 5px,
+    var(--s2) 10px
+  );
+  color: var(--t2);
+}
+.pct-blue   { background: var(--prl); }
+.pct-orange { background: #E85B1A; }
+.pct-yellow { background: #F2C94C; color: #0A0D16; }
+.pct-teal   { background: var(--tel); }
+
+/* Circular percentage stat — Resq.io 38/26/103 layout */
+.circ-stat {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.circ-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2px solid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.3px;
+  flex-shrink: 0;
+}
+.circ-badge.up   { border-color: var(--suc); color: var(--suc); background: var(--sucb); }
+.circ-badge.down { border-color: var(--dng); color: var(--dng); background: var(--dngb); }
+.circ-num {
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--t1);
+  letter-spacing: -1px;
+  font-variant-numeric: tabular-nums;
+}
+.circ-label {
+  font-size: 11px;
+  color: var(--t3);
+  font-weight: 500;
+  margin-top: 4px;
+}
+
+/* Quick action chip (used on assistant card) */
+.qa-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: var(--r3);
+  background: var(--s2);
+  border: 0.5px solid var(--bd);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--t1);
+  cursor: pointer;
+  transition: all var(--fast) var(--ease);
+}
+.qa-chip:hover { background: var(--bdh); border-color: var(--bdh); }
+.qa-chip svg { color: var(--prl); }
+
+/* FinPoint stat mini card */
+.stat-block {
+  background: var(--s2);
+  border: 0.5px solid var(--bd);
+  border-radius: var(--r4);
+  padding: 16px;
+}
+.stat-block .value {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--t1);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.stat-block .label {
+  font-size: 11px;
+  color: var(--t3);
+  margin-top: 5px;
+  font-weight: 500;
+}
+
+/* Display stat with badge */
+.display-stat {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+}
+.display-stat .big {
+  font-size: 44px;
+  font-weight: 800;
+  color: var(--t1);
+  line-height: 1;
+  letter-spacing: -1px;
+}
+.display-stat .change-badge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 3px 6px;
+  border-radius: 4px;
+  margin-bottom: 6px;
+}
+.change-up   { background: var(--sucb); color: var(--suc); }
+.change-down { background: var(--dngb); color: var(--dng); }
+
+/* Left-accent announcement */
+.ann-card {
+  background: var(--s1);
+  border: 0.5px solid var(--bd);
+  border-radius: 14px;
+  padding: 14px 16px 14px 20px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color var(--fast);
+}
+.ann-card::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: var(--accent, var(--prl));
+}
+.ann-card:hover { border-color: var(--bdh); }
+
+/* ==========================================================================
+   BUTTONS
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  border-radius: var(--r3);
+  transition: all var(--fast) var(--ease);
+  white-space: nowrap;
+  line-height: 1;
+}
+.btn:active { transform: scale(0.97); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn-primary {
+  background: var(--pri);
+  color: var(--ton);
+  height: 42px;
+  padding: 0 20px;
+  font-size: 14px;
+}
+.btn-primary:hover {
+  background: var(--prl);
+  box-shadow: 0 4px 20px var(--prg);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--t1);
+  border: 1px solid var(--bdh);
+  height: 42px;
+  padding: 0 20px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.btn-outline:hover { border-color: var(--prl); color: var(--prl); }
+
+.btn-ghost {
+  background: var(--w8);
+  color: var(--t2);
+  border: 0.5px solid var(--bd);
+  height: 34px;
+  padding: 0 14px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.btn-ghost:hover { background: var(--w14); color: var(--t1); }
+
+.btn-sm   { height: 32px; padding: 0 12px; font-size: 12px; border-radius: 8px; }
+.btn-lg   { height: 50px; padding: 0 28px; font-size: 15px; }
+.btn-full { width: 100%; }
+
+.btn-approve {
+  background: var(--suc);
+  color: var(--ton);
+  height: 36px; padding: 0 16px; font-size: 12px;
+}
+.btn-reject {
+  background: var(--dngb);
+  color: var(--dng);
+  border: 0.5px solid rgba(232, 52, 28, 0.25);
+  height: 36px; padding: 0 16px; font-size: 12px;
+}
+
+.icon-btn {
+  width: 34px; height: 34px;
+  border-radius: 10px;
+  background: var(--s2);
+  border: 0.5px solid var(--bd);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  color: var(--t2);
+  transition: all var(--fast) var(--ease);
+  flex-shrink: 0;
+}
+.icon-btn:hover { background: var(--bdh); color: var(--t1); }
+
+/* ==========================================================================
+   INPUTS
+   ========================================================================== */
+.input {
+  width: 100%;
+  height: 46px;
+  background: var(--s3);
+  border: 1px solid var(--bd);
+  border-radius: var(--r3);
+  padding: 0 14px;
+  font-size: 14px;
+  color: var(--t1);
+  font-family: 'Inter', sans-serif;
+  outline: none;
+  transition: border-color var(--fast) var(--ease);
+}
+.input::placeholder { color: var(--t3); }
+.input:hover  { border-color: var(--bdh); }
+.input:focus  { border: 1.5px solid var(--bdf); }
+
+textarea.input {
+  height: auto;
+  min-height: 96px;
+  padding: 12px 14px;
+  resize: vertical;
+}
+
+select.input {
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%234A5A7A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 38px;
+}
+
+.input-with-icon { position: relative; }
+.input-with-icon .input { padding-left: 40px; }
+.input-icon {
+  position: absolute;
+  left: 13px; top: 50%;
+  transform: translateY(-50%);
+  color: var(--t3);
+  width: 16px; height: 16px;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   BADGES
+   ========================================================================== */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: var(--r1);
+  padding: 3px 7px;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+.badge-blue   { background: var(--prs);  color: var(--prl); }
+.badge-green  { background: var(--sucb); color: var(--suc); }
+.badge-amber  { background: var(--wrnb); color: var(--wrn); }
+.badge-red    { background: var(--dngb); color: var(--dng); }
+.badge-pink   { background: var(--pnkb); color: var(--pnk); }
+.badge-purple { background: var(--purb); color: var(--pur); }
+.badge-teal   { background: var(--telb); color: var(--tel); }
+
+/* ==========================================================================
+   FILTER CHIPS
+   ========================================================================== */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: var(--r7);
+  padding: 5px 14px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--t3);
+  background: var(--s1);
+  border: 0.5px solid var(--bd);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all var(--fast) var(--ease);
+}
+.chip:hover { border-color: var(--bdh); color: var(--t2); }
+.chip.active {
+  background: var(--prs);
+  border-color: rgba(79, 110, 247, 0.35);
+  color: var(--prl);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   LIST / MENU
+   ========================================================================== */
+.list-card {
+  background: var(--s1);
+  border: 0.5px solid var(--bd);
+  border-radius: var(--r5);
+  overflow: hidden;
+}
+/* ==========================================================================
+   BENTO GRID — used for NGOs, Cases, Activities listing pages.
+   Uniform card sizes — no hero / no wide spans. Auto-fit responsive grid
+   so cards flow naturally without producing dead vertical gaps.
+   ========================================================================== */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 14px;
+}
+
+.bento-card {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 18px;
+  padding: 22px;
+  background: var(--s1);
+  border: 0.5px solid var(--bd);
+  border-radius: var(--r5);
+  position: relative;
+  overflow: hidden;
+  transition: border-color var(--fast) var(--ease), transform var(--fast) var(--ease);
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+}
+.bento-card:hover {
+  border-color: var(--bdh);
+  transform: translateY(-1px);
+}
+.bento-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.bento-card__quote {
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--t1);
+  font-weight: 600;
+  letter-spacing: -0.1px;
+  margin: 0;
+}
+.bento-card__sub {
+  font-size: 13px;
+  color: var(--t2);
+  line-height: 1.5;
+  margin-top: 6px;
+}
+.bento-card__footer {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 0.5px solid var(--bd);
+}
+.bento-card__cite {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--t1);
+  font-style: normal;
+}
+.bento-card__role {
+  font-size: 12px;
+  color: var(--t3);
+  display: block;
+  margin-top: 1px;
+}
+.bento-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--t3);
+}
+.bento-meta__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Action-needed row — used in Dashboard's "Action needed" card.
+   Theme-token driven so it stays readable in every accent + light/dark mode. */
+.action-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--s2);
+  border: 0.5px solid var(--bd);
+  transition: background var(--fast) var(--ease), border-color var(--fast) var(--ease);
+  cursor: pointer;
+}
+.action-row:hover {
+  background: var(--s3);
+  border-color: var(--bdh);
+}
+.action-row__icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--prs);
+  color: var(--prl);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.action-row__label {
+  flex: 1;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--t1);
+  min-width: 0;
+}
+.action-row__count {
+  font-size: 12px;
+  font-weight: 700;
+  color: #FFFFFF;
+  background: var(--dng);
+  border-radius: 999px;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.list-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 16px;
+  border-bottom: 0.5px solid var(--bd);
+  cursor: pointer;
+  transition: background var(--fast);
+}
+.list-item:last-child { border-bottom: none; }
+.list-item:hover { background: var(--s2); }
+
+.list-icon {
+  width: 30px; height: 30px;
+  border-radius: 9px;
+  background: var(--s2);
+  border: 0.5px solid var(--bd);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--t2);
+  flex-shrink: 0;
+  font-size: 14px;
+}
+.list-title { font-size: 14px; font-weight: 500; color: var(--t1); flex: 1; }
+.list-meta  { font-size: 12px; color: var(--t3); }
+.list-arrow { color: var(--t3); font-size: 14px; margin-left: auto; }
+
+/* ==========================================================================
+   PROGRESS
+   ========================================================================== */
+.progress {
+  height: 4px;
+  background: var(--bd);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.progress-bar {
+  height: 100%;
+  background: var(--prl);
+  border-radius: 2px;
+  transition: width var(--slow) var(--ease);
+}
+.progress-bar.green { background: var(--suc); }
+.progress-bar.amber { background: var(--wrn); }
+.progress-bar.red   { background: var(--dng); }
+
+/* ==========================================================================
+   AVATAR
+   ========================================================================== */
+.avatar {
+  border-radius: 50%;
+  background: var(--prs);
+  color: var(--prl);
+  font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  font-size: 13px;
+  border: 1.5px solid var(--bdh);
+}
+.avatar-sm { width: 28px; height: 28px; font-size: 10px; }
+.avatar-md { width: 36px; height: 36px; font-size: 13px; }
+.avatar-lg { width: 52px; height: 52px; font-size: 18px; }
+
+.avatar-wrap { position: relative; display: inline-flex; }
+.notif-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--dng);
+  border: 1.5px solid var(--bg);
+  position: absolute;
+  top: 0; right: 0;
+}
+
+/* ==========================================================================
+   DIVIDER
+   ========================================================================== */
+hr, .divider {
+  height: 0;
+  border: none;
+  border-top: 0.5px solid var(--bd);
+  margin: 0;
+}
+
+/* ==========================================================================
+   TABLES
+   ========================================================================== */
+table { width: 100%; border-collapse: collapse; }
+thead tr { border-bottom: 0.5px solid var(--bd); }
+th {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--t3);
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  padding: 10px 16px;
+  text-align: left;
+}
+td {
+  font-size: 14px;
+  color: var(--t2);
+  padding: 13px 16px;
+  border-bottom: 0.5px solid var(--bd);
+}
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: var(--s2); }
+
+/* ==========================================================================
+   MODAL / DRAWER
+   ========================================================================== */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 16, 19, 0.72);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  animation: fadeIn var(--fast) var(--ease);
+}
+.modal {
+  background: var(--s1);
+  border: 0.5px solid var(--bd);
+  border-radius: var(--r6);
+  width: 100%;
+  max-width: 560px;
+  max-height: calc(100vh - 48px);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  animation: scaleIn var(--normal) var(--ease);
+}
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 22px;
+  border-bottom: 0.5px solid var(--bd);
+}
+.modal-body { padding: 22px; overflow-y: auto; }
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 16px 22px;
+  border-top: 0.5px solid var(--bd);
+}
+
+.drawer-backdrop {
+  position: fixed; inset: 0;
+  background: rgba(15, 16, 19, 0.6);
+  z-index: 200;
+  animation: fadeIn var(--fast) var(--ease);
+}
+.drawer {
+  position: fixed;
+  top: 0; right: 0; bottom: 0;
+  width: 480px;
+  max-width: 100vw;
+  background: var(--s1);
+  border-left: 0.5px solid var(--bd);
+  z-index: 201;
+  display: flex;
+  flex-direction: column;
+  animation: slideIn var(--normal) var(--ease);
+}
+
+/* ==========================================================================
+   ANIMATIONS
+   ========================================================================== */
+@keyframes fadeIn  { from { opacity: 0; } to { opacity: 1; } }
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes slideIn {
+  from { transform: translateX(20px); opacity: 0; }
+  to   { transform: translateX(0); opacity: 1; }
+}
+
+/* ==========================================================================
+   SCROLLBAR
+   ========================================================================== */
+* { scrollbar-width: none; }
+*::-webkit-scrollbar { display: none; }
+
+/* ==========================================================================
+   UTILITIES
+   ========================================================================== */
+.flex-center { display: flex; align-items: center; justify-content: center; }
+.flex-between { display: flex; align-items: center; justify-content: space-between; }
+
+.dot {
+  width: 6px; height: 6px;
+  border-radius: var(--r1);
+  display: inline-block;
+}
+.dot-blue   { background: var(--prl); }
+.dot-green  { background: var(--suc); }
+.dot-amber  { background: var(--wrn); }
+.dot-red    { background: var(--dng); }
+.dot-purple { background: var(--pur); }
+
+/* NGO color accent helpers */
+.ngo-ihrpc { --accent: var(--ihrpc); }
+.ngo-ncr   { --accent: var(--ncr); }
+.ngo-acb   { --accent: var(--acb); }
+.ngo-acbi  { --accent: var(--acbi); }
+.ngo-mnho  { --accent: var(--mnho); }
+.ngo-fct   { --accent: var(--fct); }
+
+.skeleton {
+  background: linear-gradient(90deg, var(--s2), var(--bd), var(--s2));
+  background-size: 200% 100%;
+  border-radius: var(--r2);
+  animation: shimmer 1.4s infinite linear;
+}
+@keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+/* ==========================================================================
+   THEME: Light color scheme (data-color-scheme on <html>)
+   ========================================================================== */
+:root[data-color-scheme="light"] {
+  --bg:          #E8ECF5;
+  --s1:          #FFFFFF;
+  --s2:          #F0F4FC;
+  --s3:          #E2E8F4;
+  --bd:          #D0D8E8;
+  --bdh:         #B8C4DA;
+  --t1:          #0A0D16;
+  --t2:          #4A5A7A;
+  --t3:          #6B7A99;
+  --w6:          rgba(10, 13, 22, 0.04);
+  --w8:          rgba(10, 13, 22, 0.06);
+  --w14:         rgba(10, 13, 22, 0.1);
+  --w20:         rgba(10, 13, 22, 0.14);
+
+  /* Light tints for semantic surfaces — dark variants are unreadable on white */
+  --prs:         #EEF2FE;
+  --prg:         rgba(79, 110, 247, 0.10);
+  --sucb:        #E1F5EB;
+  --sucm:        #B6E1C9;
+  --wrnb:        #FFF1DA;
+  --wrnm:        #F2D399;
+  --dngb:        #FDE6E3;
+  --dngm:        #F2B6AE;
+  --pnkb:        #FCE4EE;
+  --purb:        #F0E9FE;
+  --telb:        #DEF1F1;
+
+  --ton:         #FFFFFF;
+}
+
+/* ---- LIGHT MODE: scoped overrides so dark-mode styles never leak through ---- */
+
+/* Sidebar */
+:root[data-color-scheme="light"] .sidebar-rail,
+:root[data-color-scheme="light"] .sidebar-rail .sidebar {
+  background: #FFFFFF;
+  border-right: 0.5px solid #E2E6EE;
+}
+:root[data-color-scheme="light"] .sidebar-logo {
+  border-bottom-color: #E8ECF5;
+}
+:root[data-color-scheme="light"] .sidebar-logo-mark {
+  background: linear-gradient(135deg, var(--prl), var(--pri));
+  color: #FFFFFF;
+}
+:root[data-color-scheme="light"] .nav-section-label {
+  color: #8B97AE;
+}
+:root[data-color-scheme="light"] .nav-item {
+  color: #2A3654;
+}
+:root[data-color-scheme="light"] .nav-item svg { color: #2A3654; }
+:root[data-color-scheme="light"] .nav-item:hover {
+  background: #F2F5FA;
+  color: #0A0D16;
+}
+:root[data-color-scheme="light"] .nav-item:hover svg { color: #0A0D16; }
+:root[data-color-scheme="light"] .nav-item.active {
+  background: #EEF2FE;
+  color: var(--pri);
+}
+:root[data-color-scheme="light"] .nav-item.active svg { color: var(--pri); }
+:root[data-color-scheme="light"] .nav-badge {
+  background: #EEF2FE;
+  color: var(--pri);
+}
+:root[data-color-scheme="light"] .nav-badge.red {
+  background: #FDECEA;
+  color: var(--dng);
+}
+/* Collapsed-mode active pill on light rail uses the accent, not pure white */
+:root[data-color-scheme="light"] .sidebar-rail:not(:hover):not(:focus-within) .nav-item.active {
+  background: var(--pri);
+}
+:root[data-color-scheme="light"] .sidebar-rail:not(:hover):not(:focus-within) .nav-item.active svg {
+  color: #FFFFFF;
+}
+:root[data-color-scheme="light"] .rail-dot { border-color: #FFFFFF; }
+:root[data-color-scheme="light"] .sidebar-user-card {
+  background: #F4F6FB;
+  border-color: #E2E6EE;
+}
+
+/* Topbar + search */
+:root[data-color-scheme="light"] .topbar {
+  background: #FFFFFF;
+  border-bottom: 0.5px solid #E8ECF5;
+}
+:root[data-color-scheme="light"] .nav-pill.active {
+  background: var(--pri);
+  color: #FFFFFF;
+}
+:root[data-color-scheme="light"] .input,
+:root[data-color-scheme="light"] select.input,
+:root[data-color-scheme="light"] textarea.input {
+  background: #F4F6FB;
+  border-color: #E2E6EE;
+  color: #0A0D16;
+}
+:root[data-color-scheme="light"] .input::placeholder { color: #8B97AE; }
+
+/* Buttons / chips */
+:root[data-color-scheme="light"] .btn-ghost {
+  background: #F2F5FA;
+  border-color: #E2E6EE;
+  color: #4A5A7A;
+}
+:root[data-color-scheme="light"] .btn-ghost:hover {
+  background: #E8ECF5;
+  color: #0A0D16;
+}
+:root[data-color-scheme="light"] .btn-outline {
+  background: #FFFFFF;
+  border-color: #E2E6EE;
+  color: #0A0D16;
+}
+:root[data-color-scheme="light"] .btn-outline:hover {
+  background: #F4F6FB;
+  border-color: #C9D2E2;
+}
+:root[data-color-scheme="light"] .chip {
+  background: #FFFFFF;
+  border-color: #E2E6EE;
+  color: #4A5A7A;
+}
+:root[data-color-scheme="light"] .chip:hover { border-color: #C9D2E2; color: #0A0D16; }
+:root[data-color-scheme="light"] .chip.active {
+  background: #EEF2FE;
+  border-color: rgba(61, 92, 219, 0.25);
+  color: var(--pri);
+}
+:root[data-color-scheme="light"] .qa-chip {
+  background: #F4F6FB;
+  border-color: #E2E6EE;
+  color: #0A0D16;
+}
+:root[data-color-scheme="light"] .qa-chip:hover { background: #E8ECF5; border-color: #C9D2E2; }
+
+/* Cards / surfaces */
+:root[data-color-scheme="light"] .card {
+  background: #FFFFFF;
+  border: 0.5px solid #E8ECF5;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+:root[data-color-scheme="light"] .card-sm {
+  background: #F4F6FB;
+  border-color: #E8ECF5;
+}
+:root[data-color-scheme="light"] .stat-block {
+  background: #F4F6FB;
+  border-color: #E8ECF5;
+}
+:root[data-color-scheme="light"] .nav-pill-group {
+  background: #F4F6FB;
+  border-color: #E2E6EE;
+}
+
+/* Tables */
+:root[data-color-scheme="light"] th {
+  background: #F4F6FB;
+  color: #6B7A99;
+  border-bottom-color: #E2E6EE;
+}
+:root[data-color-scheme="light"] td { border-top-color: #EEF1F7; }
+:root[data-color-scheme="light"] tr:hover td { background: #F8FAFD; }
+
+/* Backdrops */
+:root[data-color-scheme="light"] .modal-backdrop { background: rgba(10, 13, 22, 0.45); }
+:root[data-color-scheme="light"] .drawer-backdrop { background: rgba(10, 13, 22, 0.35); }
+
+/* Avatar text-on-light fallback */
+:root[data-color-scheme="light"] .avatar {
+  background: #EEF2FE;
+  color: var(--pri);
+}
+
+/* Scrollbar tone */
+:root[data-color-scheme="light"] ::-webkit-scrollbar-thumb { background: #D7DEEA; }
+:root[data-color-scheme="light"] ::-webkit-scrollbar-thumb:hover { background: #C2CCDD; }
+
+/* Optional dark sidebar in light mode (FinPoint/Resq.io style) */
+:root[data-color-scheme="light"][data-sidebar="dark"] .sidebar-rail,
+:root[data-color-scheme="light"][data-sidebar="dark"] .sidebar-rail .sidebar {
+  background: #0E1422;
+  border-right: 0.5px solid #1A2038;
+}
+:root[data-color-scheme="light"][data-sidebar="dark"] .sidebar-logo,
+:root[data-color-scheme="light"][data-sidebar="dark"] .sidebar-logo > span:not(.sidebar-logo-mark) {
+  color: #F0F5FF;
+  border-bottom-color: #1A2038;
+}
+:root[data-color-scheme="light"][data-sidebar="dark"] .nav-section-label { color: #6B7A99; }
+:root[data-color-scheme="light"][data-sidebar="dark"] .nav-item { color: #B7C2DB; }
+:root[data-color-scheme="light"][data-sidebar="dark"] .nav-item svg { color: #B7C2DB; }
+:root[data-color-scheme="light"][data-sidebar="dark"] .nav-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #FFFFFF;
+}
+:root[data-color-scheme="light"][data-sidebar="dark"] .nav-item:hover svg { color: #FFFFFF; }
+:root[data-color-scheme="light"][data-sidebar="dark"] .nav-item.active {
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+}
+:root[data-color-scheme="light"][data-sidebar="dark"] .nav-item.active svg { color: #FFFFFF; }
+:root[data-color-scheme="light"][data-sidebar="dark"] .sidebar-rail:not(:hover):not(:focus-within) .nav-item.active {
+  background: #FFFFFF;
+}
+:root[data-color-scheme="light"][data-sidebar="dark"] .sidebar-rail:not(:hover):not(:focus-within) .nav-item.active svg {
+  color: #0A0D16;
+}
+:root[data-color-scheme="light"][data-sidebar="dark"] .nav-badge {
+  background: rgba(255, 255, 255, 0.10);
+  color: #FFFFFF;
+}
+:root[data-color-scheme="light"][data-sidebar="dark"] .nav-badge.red {
+  background: rgba(232, 52, 28, 0.18);
+  color: #FF8A78;
+}
+:root[data-color-scheme="light"][data-sidebar="dark"] .rail-dot { border-color: #0E1422; }
+:root[data-color-scheme="light"][data-sidebar="dark"] .sidebar-user-card {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.08);
+  color: #F0F5FF;
+}
+:root[data-color-scheme="light"][data-sidebar="dark"] .sidebar-user-meta .text-h3 { color: #F0F5FF; }
+:root[data-color-scheme="light"][data-sidebar="dark"] .sidebar-user-meta .text-xs { color: #8B97AE; }
+
+/* Most accents drive --ton themselves now (e.g. Paper Ivory flips it dark in dark mode).
+   Anything still hardcoded to white text on accent should fall back to var(--ton). */
+
+/* ==========================================================================
+   DENSITY: Compact (data-density on <html>)
+   ========================================================================== */
+:root[data-density="compact"] .card {
+  padding: 14px 16px;
+}
+:root[data-density="compact"] .card-sm {
+  padding: 10px 12px;
+}
+:root[data-density="compact"] th {
+  padding: 6px 12px;
+  font-size: 10px;
+}
+:root[data-density="compact"] td {
+  padding: 8px 12px;
+  font-size: 13px;
+}
+:root[data-density="compact"] .nav-item {
+  padding: 7px 12px;
+  margin: 0 6px;
+  font-size: 12px;
+}
+:root[data-density="compact"] .topbar {
+  height: 50px;
+  padding: 0 20px;
+}
+:root[data-density="compact"] .sidebar-logo {
+  height: 50px;
+}
+:root[data-density="compact"] .stat-block {
+  padding: 12px;
+}
+:root[data-density="compact"] .stat-block .value {
+  font-size: 22px;
+}
